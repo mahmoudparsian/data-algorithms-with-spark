@@ -105,7 +105,7 @@ our data was represented in table movies as:
 	        rating: Integer
 	      )
 
-We assue that `rating` is an integer number in 
+We assume that `rating` is an integer number in 
 `{1, 2, 3, 4, 5}`.
 
 ## 2. Sample Data: MovieLens 25M Dataset

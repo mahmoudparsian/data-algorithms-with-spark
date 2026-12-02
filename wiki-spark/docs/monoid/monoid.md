@@ -171,7 +171,7 @@ since binary division is not an associative function.
 
 3. Let, `AVG(a, b)` be a function which returns an 
 average of `a` and `b`, then `M(X, AVG, 0)` is 
-not a monoid,  since `AVG` (an averge function) 
+not a monoid,  since `AVG` (an average function) 
 is not an associative function.
 
 
@@ -193,7 +193,7 @@ transformation to find average of integer numbers per key:
 		# The Following Transformation is WRONG
 		avg_per_key = rdd.reduceByKey(lambda x, y: (x+y) / 2)
 
-This will not work, because averge of average is not an average.
+This will not work, because average of average is not an average.
 In Spark, `RDD.reduceByKey()` merges the values for each key using 
 an **associative** and **commutative** reduce function. Average
 function is not an associative function.
@@ -219,7 +219,7 @@ How to fix this problem? Make it a Monoid:
 
 Note that by mapping `(key, value)` to `(key, (value, 1))`
 we make addition of values such as (sum, count) to be a monoid.
-Consider the follwing two partitions:
+Consider the following two partitions:
 
 	Partition-1        Partition-2
 	(A, 1)             (A, 3)
