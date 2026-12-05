@@ -25,9 +25,9 @@ Gradle project: [`scala/`](scala/). Run a program from that folder with its scri
 | [`DNABaseCountVER1`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER1.scala) | [`dna_base_count_ver_1.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_1.sh) |  |
 | [`DNABaseCountVER1`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER1.scala) | [`dna_base_count_ver_1_1GB.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_1_1GB.sh) | large input: tests use a small sample |
 | [`DNABaseCountVER1`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER1.scala) | [`dna_base_count_ver_1_big.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_1_big.sh) | large input: tests use a small sample |
-| `DNABaseCountVER2` | [`dna_base_count_ver_2.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_2.sh) |  |
-| `DNABaseCountVER2` | [`dna_base_count_ver_2_1GB.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_2_1GB.sh) | large input: tests use a small sample |
-| `DNABaseCountVER2` | [`dna_base_count_ver_2_big.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_2_big.sh) | large input: tests use a small sample |
+| [`DNABaseCountVER2`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER2.scala) | [`dna_base_count_ver_2.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_2.sh) |  |
+| [`DNABaseCountVER2`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER2.scala) | [`dna_base_count_ver_2_1GB.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_2_1GB.sh) | large input: tests use a small sample |
+| [`DNABaseCountVER2`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER2.scala) | [`dna_base_count_ver_2_big.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_2_big.sh) | large input: tests use a small sample |
 | [`DNABaseCountVER3`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER3.scala) | [`dna_base_count_ver_3.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_3.sh) |  |
 | [`DNABaseCountVER3`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER3.scala) | [`dna_base_count_ver_3_1GB.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_3_1GB.sh) | large input: tests use a small sample |
 | [`DNABaseCountVER3`](scala/src/main/scala/org/data/algorithms/spark/ch02/DNABaseCountVER3.scala) | [`dna_base_count_ver_3_big.sh`](scala/run_spark_applications_scripts/dna_base_count_ver_3_big.sh) | large input: tests use a small sample |
