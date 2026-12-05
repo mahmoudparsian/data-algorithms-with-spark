@@ -2,7 +2,7 @@ apply plugin: 'scala'
 apply plugin: 'application'
 
 ext.scalaClassifier = '2.13'
-ext.scalaVersion = '2.13.7'
+ext.scalaVersion = '2.13.18'
 
 group 'com.spark.algos.data'
 version '1.0-SNAPSHOT'
@@ -13,11 +13,33 @@ repositories {
 }
 
 dependencies {
-    implementation group: "org.scala-lang", name: "scala-library", version: "2.13.7"
-    implementation group: "org.apache.spark", name: "spark-core_2.13", version: "3.2.0"
-    implementation group: "org.apache.spark", name: "spark-sql_2.13", version: "3.2.0"
+    implementation group: "org.scala-lang", name: "scala-library", version: "2.13.18"
+    implementation group: "org.apache.spark", name: "spark-core_2.13", version: "4.3.0"
+    implementation group: "org.apache.spark", name: "spark-sql_2.13", version: "4.3.0"
 }
 
 application {
     mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : "NULL"
+    // Java 17+: the JVM options that spark-submit adds for Spark 4.3.0
+    // (org.apache.spark.launcher.JavaModuleOptions); needed by `gradlew run`
+    applicationDefaultJvmArgs = [
+        '-XX:+IgnoreUnrecognizedVMOptions',
+        '--add-modules=jdk.incubator.vector',
+        '--add-opens=java.base/java.lang=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.invoke=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED',
+        '--add-opens=java.base/java.io=ALL-UNNAMED',
+        '--add-opens=java.base/java.net=ALL-UNNAMED',
+        '--add-opens=java.base/java.nio=ALL-UNNAMED',
+        '--add-opens=java.base/java.util=ALL-UNNAMED',
+        '--add-opens=java.base/java.util.concurrent=ALL-UNNAMED',
+        '--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED',
+        '--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED',
+        '--add-opens=java.base/sun.nio.ch=ALL-UNNAMED',
+        '--add-opens=java.base/sun.nio.cs=ALL-UNNAMED',
+        '--add-opens=java.base/sun.security.action=ALL-UNNAMED',
+        '--add-opens=java.base/sun.util.calendar=ALL-UNNAMED',
+        '--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED',
+        '-Dio.netty.tryReflectionSetAccessible=true'
+    ]
 }

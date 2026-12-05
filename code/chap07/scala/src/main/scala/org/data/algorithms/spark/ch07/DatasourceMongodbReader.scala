@@ -26,13 +26,13 @@ object DatasourceMongodbReader {
         builder().
         appName("DatasourceMongodbReader").
         master("local[*]").
-        config("spark.mongodb.input.uri",mongoDBCollectionURI).
-        config("spark.mongodb.output.uri",mongoDBCollectionURI).
+        config("spark.mongodb.read.connection.uri",mongoDBCollectionURI).
+        config("spark.mongodb.write.connection.uri",mongoDBCollectionURI).
         getOrCreate()
 
     //Assign the collection to a DataFrame with spark.read()
     val columnNames = List("name", "city", "age")
-    val df = spark.read.format("com.mongodb.spark.sql.DefaultSource").load.select(columnNames.map(m=>col(m)):_*)
+    val df = spark.read.format("mongodb").load.select(columnNames.map(m=>col(m)):_*)
     //To read the contents of the DataFrame, use the show() method.
     df.show(10,truncate = false)
     println(s"df.count(): ${df.count()}")

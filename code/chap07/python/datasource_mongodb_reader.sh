@@ -3,11 +3,15 @@
 #-----------------------------------------------------
 # @author Mahmoud Parsian
 #-----------------------------------------------------
-export SPARK_HOME="/book/spark-3.2.0"
-export SPARK_PROG="/book/code/chap07/datasource_mongodb_reader.py"
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
+export SPARK_PROG="$HERE/datasource_mongodb_reader.py"
 export MONGODB_COLLECTION_URI="mongodb://127.0.0.1/test.coll44"
-export JAR1="/book/code/jars/mongo-java-driver-3.8.2.jar"
-export JAR2="/book/code/jars/mongo-spark-connector_2.11-2.2.5.jar"
+# MongoDB Spark connector for Spark 4 / Scala 2.13 (downloaded by --packages)
+export MONGODB_CONNECTOR="org.mongodb.spark:mongo-spark-connector_2.13:10.5.0"
 #
 # run the PySpark program:
-$SPARK_HOME/bin/spark-submit --jars "${JAR1},${JAR2}" $SPARK_PROG ${MONGODB_COLLECTION_URI}
+$SPARK_HOME/bin/spark-submit --packages "${MONGODB_CONNECTOR}" $SPARK_PROG ${MONGODB_COLLECTION_URI}

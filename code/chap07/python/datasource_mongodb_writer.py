@@ -26,8 +26,8 @@ def main():
     spark = SparkSession\
         .builder\
         .appName("datasource_mongodb_writer")\
-        .config("spark.mongodb.input.uri", mongodb_collection_uri)\
-        .config("spark.mongodb.output.uri", mongodb_collection_uri)\
+        .config("spark.mongodb.read.connection.uri", mongodb_collection_uri)\
+        .config("spark.mongodb.write.connection.uri", mongodb_collection_uri)\
         .getOrCreate()
     #
     print("spark=",  spark)
@@ -51,7 +51,7 @@ def main():
     #
     # The following operation writes to the MongoDB database and 
     # collection specified in the spark.mongodb.output.uri option.
-    people.write.format("com.mongodb.spark.sql.DefaultSource").mode("append").save()
+    people.write.format("mongodb").mode("append").save()
 
     # To read the contents of the DataFrame, use the show() method.
     people.show(10, truncate=False)

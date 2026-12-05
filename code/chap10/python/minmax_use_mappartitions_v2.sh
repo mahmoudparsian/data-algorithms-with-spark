@@ -3,9 +3,13 @@
 #-----------------------------------------------------
 # @author Mahmoud Parsian
 #-----------------------------------------------------
-export SPARK_HOME="/book/spark-3.4.0"
-export INPUT_PATH="/book/code/chap10/sample_numbers.txt"
-export SPARK_PROG="/book/code/chap10/minmax_use_mappartitions_v2.py"
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
+export INPUT_PATH="$HERE/sample_numbers.txt"
+export SPARK_PROG="$HERE/minmax_use_mappartitions_v2.py"
 #
 # run the PySpark program:
 $SPARK_HOME/bin/spark-submit $SPARK_PROG $INPUT_PATH

@@ -2,8 +2,8 @@ apply plugin: 'scala'
 apply plugin: 'application'
 
 ext.scalaClassifier = '2.13'
-ext.scalaVersion = '2.13.7'
-ext.sparkVersion = '3.2.0'
+ext.scalaVersion = '2.13.18'
+ext.sparkVersion = '4.3.0'
 
 group 'org.data.algorithms.spark.ch01'
 version '1.0-SNAPSHOT'
@@ -21,4 +21,26 @@ dependencies {
 
 application {
     mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : "NULL"
+    // Java 17+: the JVM options that spark-submit adds for Spark 4.3.0
+    // (org.apache.spark.launcher.JavaModuleOptions); needed by `gradlew run`
+    applicationDefaultJvmArgs = [
+        '-XX:+IgnoreUnrecognizedVMOptions',
+        '--add-modules=jdk.incubator.vector',
+        '--add-opens=java.base/java.lang=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.invoke=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED',
+        '--add-opens=java.base/java.io=ALL-UNNAMED',
+        '--add-opens=java.base/java.net=ALL-UNNAMED',
+        '--add-opens=java.base/java.nio=ALL-UNNAMED',
+        '--add-opens=java.base/java.util=ALL-UNNAMED',
+        '--add-opens=java.base/java.util.concurrent=ALL-UNNAMED',
+        '--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED',
+        '--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED',
+        '--add-opens=java.base/sun.nio.ch=ALL-UNNAMED',
+        '--add-opens=java.base/sun.nio.cs=ALL-UNNAMED',
+        '--add-opens=java.base/sun.security.action=ALL-UNNAMED',
+        '--add-opens=java.base/sun.util.calendar=ALL-UNNAMED',
+        '--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED',
+        '-Dio.netty.tryReflectionSetAccessible=true'
+    ]
 }
