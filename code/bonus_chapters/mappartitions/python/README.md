@@ -65,7 +65,7 @@ Finally we do one final reduction on `triplets` RDD:
 #  (count_i, minimum_i, maximum_i) for i = 1, 2, ..., N
 #
 # 
-# Finally, we apply RDD.rduce() action to find:
+# Finally, we apply RDD.reduce() action to find:
 #    final_result = (count, minimum, maximum)
 # where
 #    count = count_1 + count_2 + ...+ count_N
