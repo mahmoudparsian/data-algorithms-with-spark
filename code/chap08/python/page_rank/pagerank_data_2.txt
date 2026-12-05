@@ -1,0 +1,5 @@
+A B C D
+B C E
+C A D E
+D E
+E B

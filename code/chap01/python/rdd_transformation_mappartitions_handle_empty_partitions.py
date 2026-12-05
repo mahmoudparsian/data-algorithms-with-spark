@@ -82,13 +82,13 @@ def min_max_count(iterator):
     #
     numbers = first_record.split(",")
     # convert strings to integers
-    numbers = map(int, numbers)
+    numbers = list(map(int, numbers))
     local_min = min(numbers)
     local_max = max(numbers)
     local_count = len(numbers)
     #
     for record in iterator:
-        numbers = record.split(",")  
+        numbers = list(map(int, record.split(",")))
         min2 = min(numbers)
         max2 = max(numbers)
         local_count += len(numbers)
@@ -101,7 +101,7 @@ def min_max_count(iterator):
 #end-def
 #==========================================
 
-if __name__ == '__main__':
+def main():
 
     # create an instance of SparkSession
     spark = SparkSession.builder.getOrCreate()

@@ -34,8 +34,6 @@ def debug_file(input_path):
 #=====================================
 def main():
 
-if __name__ == '__main__':
-
     #if len(sys.argv) != 2:  
     #    print("Usage: datasource_json_reader_multi_line.py <csv-file>", file=sys.stderr)
     #    exit(-1)

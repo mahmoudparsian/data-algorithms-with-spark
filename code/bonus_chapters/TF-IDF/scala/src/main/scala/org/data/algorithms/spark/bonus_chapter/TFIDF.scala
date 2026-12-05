@@ -1,7 +1,7 @@
 package org.data.algorithms.spark.bonus_chapter
 
 import org.apache.spark.sql.SparkSession
-"""
+/*
 TF-IDF is calculated using the term frequency (TF)
 and inverse document frequency (IDF).
 
@@ -45,7 +45,7 @@ Algorithm: The TF-IDF is accomplished in 5 simple steps:
 NOTE: print() and collect() are used for debugging and educational purposes.
 
 @author: Deepak Kumar
-"""
+*/
 object TFIDF {
 
   def keepDocNameAndClean(tuple2: (String,String)): (String, String) = {

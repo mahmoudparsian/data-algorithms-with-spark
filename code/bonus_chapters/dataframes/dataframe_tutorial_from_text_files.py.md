@@ -107,12 +107,12 @@ Original Creator of Apache Spark <br>
 # Create a DataFrame from CSV Files
 
 	>>># create a Spark DataFrame (named as emps)
-	>>> emps = spark
+	>>> emps = (spark
 	      .read
 	      .format("csv")
 	      .option("header", "false")
 	      .option("inferSchema", "true")
-	      .load(input_path)
+	      .load(input_path))
 	
 	>>># show content of created DataFrame
 	>>># note that column names are created by Spark
@@ -163,10 +163,10 @@ Original Creator of Apache Spark <br>
 	>>># our custom schema (rather than using 
 	>>># default schema -- provided by Spark)
 	>>># emps2 DataFrame is created
-	>>> emps2 = spark.read
+	>>> emps2 = (spark.read
 	             .format("csv")
 	             .option("header", "false")
-	             .load(input_path, schema=emps_schema)  
+	             .load(input_path, schema=emps_schema))
 	
 	>>># examine created DataFrame emps2
 	>>># column names are from our custom schema: emps_schema
@@ -217,7 +217,7 @@ Original Creator of Apache Spark <br>
 
 	>>># Register emps2 DataFrame as a temporary 
 	>>># table using the given name (employees)
-	>>> emps2.registerTempTable("employees")
+	>>> emps2.createOrReplaceTempView("employees")
 	
 	>>># NOTE:
 	>>>#      spark.sql(<sql-query>) creates a NEW 
@@ -470,10 +470,10 @@ Original Creator of Apache Spark <br>
 	>>> dept_input_path = "/tmp/depts.csv"
 	
 	>>># read the file depts.csv and create a new DataFrame
-	>>> depts = spark.read
+	>>> depts = (spark.read
 	                 .format("csv")
 	                 .option("header", "false")
-	                 .load(dept_input_path, schema = depts_schema)
+	                 .load(dept_input_path, schema = depts_schema))
 	>>>
 	>>># show content of depts DataFrame
 	>>> depts.show()
@@ -498,7 +498,7 @@ Original Creator of Apache Spark <br>
 # Register a DataFrame as a Table
 
 	>>># Create a temporary Table from depts DataFrame
-	>>> depts.registerTempTable("departments")
+	>>> depts.createOrReplaceTempView("departments")
 	>>>
 	>>># select all rows from the departments table
 	>>> spark.sql("select * from departments").show()
