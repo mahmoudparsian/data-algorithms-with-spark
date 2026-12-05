@@ -51,7 +51,7 @@ def main():
     sum_count = rdd.aggregateByKey(\
         zero,\
         lambda C, V: (C[0] + V,    C[1] + 1),\
-        lambda C1, C2: (C1[0] + C2[0], C1[1] + C[1]))
+        lambda C1, C2: (C1[0] + C2[0], C1[1] + C2[1]))
         
     # What did happen? The following is true about the meaning of 
     # each a and b pair above (so you can visualize what's happening):

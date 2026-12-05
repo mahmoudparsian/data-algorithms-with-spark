@@ -25,8 +25,8 @@ object DatasourceMongodbWriter {
         builder().
         appName("DatasourceMongodbWriter").
         master("local[*]").
-        config("spark.mongodb.input.uri",mongoDBCollectionURI).
-        config("spark.mongodb.output.uri",mongoDBCollectionURI).
+        config("spark.mongodb.read.connection.uri",mongoDBCollectionURI).
+        config("spark.mongodb.write.connection.uri",mongoDBCollectionURI).
         getOrCreate()
 
     /*
@@ -52,7 +52,7 @@ object DatasourceMongodbWriter {
     # The following operation writes to the MongoDB database and
     # collection specified in the spark.mongodb.output.uri option.
     */
-    people.write.format("com.mongodb.spark.sql.DefaultSource").mode("append").save()
+    people.write.format("mongodb").mode("append").save()
     //To read the contents of the DataFrame, use the show() method.
     people.show(10,truncate = false)
     println(s"df.count(): ${people.count()}")

@@ -1,0 +1,13 @@
+# Software needed to run the Python programs of "Data Algorithms with Spark".
+# Also needed: Java 17, 21, or 25 (Spark 4.3.0 runs on the JVM).
+pyspark==4.3.0
+# used by a few programs (Top-N with DataFrames, correlation, ...)
+pandas>=2.2
+numpy>=2.0
+scipy>=1.14
+sortedcontainers>=2.4
+nltk>=3.9
+# GraphFrames (chapter 6): the Python API; the matching JVM package is added
+# with spark-submit --packages io.graphframes:graphframes-spark4_2.13:0.12.3
+graphframes-py==0.12.3
+typing_extensions  # needed by graphframes-py 0.12.3 but not declared by it

@@ -1,6 +1,14 @@
 # [Data Algorithms with Spark](https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/)
 ### by [Mahmoud Parsian](https://www.linkedin.com/in/mahmoudparsian/)
 
+[![Spark 4.3.0](https://img.shields.io/badge/Spark-4.3.0-E25A1C?logo=apachespark&logoColor=white)](https://spark.apache.org/releases/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Scala 2.13](https://img.shields.io/badge/Scala-2.13-DC322F?logo=scala&logoColor=white)](https://www.scala-lang.org/)
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-007396?logo=openjdk&logoColor=white)](https://adoptium.net/)
+[![Tests](https://github.com/mahmoudparsian/data-algorithms-with-spark/actions/workflows/tests.yml/badge.svg)](https://github.com/mahmoudparsian/data-algorithms-with-spark/actions/workflows/tests.yml)
+
+> **Read it as a website:** <https://mahmoudparsian.github.io/data-algorithms-with-spark/>
+
 <table>
 <tr>
 <td width="180">
@@ -55,14 +63,35 @@ This repository hosts all source code and scripts for
 Chapter solutions are provided in [PySpark and Scala](./code/):
 * [PySpark solutions](./code/) by [Mahmoud Parsian](https://github.com/mahmoudparsian/)
 * [Scala solutions](./code/) by [Deepak Kumar](https://github.com/deepakmca05/) and [Biman Mandal](https://github.com/bimanmandal/)
+* Each chapter page lists its PySpark and Scala programs and how to run them.
+* Sample data for the larger examples: [`data/`](./data/README.md)
 
 ## Software
 
-All programs are tested with the following software:
+All programs run on, and are tested with, the following software:
 
-| Spark    |      Python      |  Scala | Java |
-|----------|:----------------:|-------:|-----:|
-| [Apache Spark 3.4.0](http://spark.apache.org/downloads.html) |  [Python 3.10.5](https://www.python.org/downloads/) | [Scala 2.13](https://www.scala-lang.org/download/scala2.html) | [Java 11](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html) |
+| Spark | Python | Scala | Java |
+|-------|--------|-------|------|
+| [Apache Spark 4.3.0](https://spark.apache.org/downloads.html) | [Python 3.11+](https://www.python.org/downloads/) | [Scala 2.13](https://www.scala-lang.org/download/) | [Java 17, 21, or 25](https://adoptium.net/) |
+
+### Quick start
+
+```bash
+git clone https://github.com/mahmoudparsian/data-algorithms-with-spark.git
+cd data-algorithms-with-spark
+pip install -r requirements.txt          # PySpark 4.3.0 and friends (needs Java 17+)
+export SPARK_HOME=$(python3 -c "import pyspark, os; print(os.path.dirname(pyspark.__file__))")
+code/chap01/python/average_by_key_use_reducebykey.sh
+```
+
+```text
+sum_count.collect() =  [('alex', (166, 4)), ('bob', (26, 1)), ('mary', (108, 3))]
+averages.collect() =  [('alex', 41.5), ('bob', 26.0), ('mary', 36.0)]
+```
+
+See [Running the Programs](./docs/running_the_programs.md) for the Scala
+programs, external software (GraphFrames, MongoDB, ...), large data sets,
+the automated tests, and the [changes since the printed book](./docs/running_the_programs.md#changes-since-the-printed-book).
 
 -----
 
@@ -108,15 +137,13 @@ All programs are tested with the following software:
 
 -------
 
-<a href="https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/">
-<img alt="Data Algorithms with Spark" src="images/data_algorithms_with_spark_knowledge_is_power.jpeg">
-</a>
-<a href="https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/">
-<img alt="Data Algorithms with Spark" src="images/Data-Algorithms-with-Spark_mech2.png">
-</a>
-<a href="https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/">
-<img alt="Data Algorithms with Spark" src="images/Data_Algorithms_with_Spark_COVER_9781492082385.png">
-</a>
+<p align="center">
+<a href="https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/"><img alt="Data Algorithms with Spark" src="images/covers/knowledge-is-power.jpg" height="240"></a>
+<a href="https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/"><img alt="Data Algorithms with Spark: cover" src="images/covers/data-algorithms-with-spark.jpg" height="240"></a>
+</p>
+<p align="center">
+<a href="https://www.oreilly.com/library/view/data-algorithms-with/9781492082378/"><img alt="Data Algorithms with Spark" src="images/covers/data-algorithms-with-spark-banner.jpg" width="720"></a>
+</p>
 
 ------
 

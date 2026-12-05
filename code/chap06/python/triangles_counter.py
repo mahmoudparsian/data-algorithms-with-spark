@@ -12,6 +12,7 @@
 from __future__ import print_function
 import sys
 from pyspark.sql import SparkSession
+from pyspark import StorageLevel
 from graphframes import GraphFrame 
 
 
@@ -85,7 +86,8 @@ e.show()
 # To count triangles, we use the `GraphFrame.triangleCount()`
 # method, which counts the number of triangles passing through 
 # each vertex in this graph.
-results = graph.triangleCount()
+# GraphFrames 0.12+: triangleCount() requires a storage level for its intermediate data
+results = graph.triangleCount(StorageLevel.MEMORY_AND_DISK)
 results.show()
 # +-----+---+-------+---+
 # |count| id|   name|age|

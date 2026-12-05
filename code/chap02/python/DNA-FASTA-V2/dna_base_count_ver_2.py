@@ -36,7 +36,7 @@ def process_FASTA_as_hashmap(fasta_record):
     #print("hashmap=", hashmap)
 #
     # Python 2.x
-    key_value_list = [(k, v) for k, v in hashmap.iteritems()]
+    key_value_list = [(k, v) for k, v in hashmap.items()]
 
     # Python 3.x
     #key_value_list = [(k, v) for k, v in hashmap.items()]

@@ -18,7 +18,7 @@ def main():
     print("input_path=", input_path)
 
     frequencies = spark.sparkContext.textFile(input_path)\
-        .flatMap(lambda line: line.split(" "))
+        .flatMap(lambda line: line.split(" "))\
         .map(lambda word: (word, 1))\
         .reduceByKey(lambda a, b: a + b)
     #

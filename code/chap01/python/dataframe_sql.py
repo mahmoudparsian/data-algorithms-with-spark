@@ -74,11 +74,6 @@ def main():
        
     # done!
     spark.stop()
-    # t3 = (name, city, number)
-    name = t3[0]
-    #city = t3[1]
-    number = int(t3[2])
-    return (name, number)
 #end-def
 #==========================================
 

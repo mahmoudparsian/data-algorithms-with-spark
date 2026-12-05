@@ -19,7 +19,7 @@ on your laptop (macbook/windows), then you can ignore
 First make sure that you have started the Spark cluster. 
 To start Spark, you execute the following. Note, if you 
 are going to run PySpark shell in your laptop/macbook, 
-then you do not need to start any clauter -- your 
+then you do not need to start any cluster -- your 
 laptop/macbook as a cluster of a single node:
 
     % export SPARK_HOME=<installed-directory-for-spark>
@@ -199,10 +199,10 @@ You may create RDDs by:
 	 ('ted', 66, 99000)
 	]
 	
-	>>> df = spark.createDataFrame(rows, ['name', 'age', 'salaray'])
+	>>> df = spark.createDataFrame(rows, ['name', 'age', 'salary'])
 	>>> df.show()
 	+----+---+-------+                                                              
-	|name|age|salaray|
+	|name|age|salary|
 	+----+---+-------+
 	|alex| 20|  34000|
 	|alex| 40|  38000|
@@ -216,18 +216,18 @@ You may create RDDs by:
 	root
 	 |-- name: string (nullable = true)
 	 |-- age: long (nullable = true)
-	 |-- salaray: long (nullable = true)
+	 |-- salary: long (nullable = true)
 
 	>>> df.count()
 	6
 	>>> df.collect()
 	[
-	 Row(name='alex', age=20, salaray=34000), 
-	 Row(name='alex', age=40, salaray=38000), 
-	 Row(name='jane', age=29, salaray=78000), 
-	 Row(name='jane', age=27, salaray=37000), 
-	 Row(name='ted', age=50, salaray=54000), 
-	 Row(name='ted', age=66, salaray=99000)
+	 Row(name='alex', age=20, salary=34000), 
+	 Row(name='alex', age=40, salary=38000), 
+	 Row(name='jane', age=29, salary=78000), 
+	 Row(name='jane', age=27, salary=37000), 
+	 Row(name='ted', age=50, salary=54000), 
+	 Row(name='ted', age=66, salary=99000)
 	]
 
 	>>> 
@@ -237,7 +237,7 @@ You may create RDDs by:
 ## Prepare input file
 
 	cat /tmp/cats.no.header.csv
-	cuttie,2,female,6
+	cutie,2,female,6
 	mono,3,male,9
 	fuzzy,1,female,4
 	
@@ -249,7 +249,7 @@ You may create RDDs by:
 	+------+---+------+---+
 	|   _c0|_c1|   _c2|_c3|
 	+------+---+------+---+
-	|cuttie|  2|female|  6|
+	|cutie|  2|female|  6|
 	|  mono|  3|  male|  9|
 	| fuzzy|  1|female|  4|
 	+------+---+------+---+
@@ -262,7 +262,7 @@ You may create RDDs by:
 	+------+------+------+------+
 	|  name|count1|gender|count2|
 	+------+------+------+------+
-	|cuttie|     2|female|     6|
+	|cutie|     2|female|     6|
 	|  mono|     3|  male|     9|
 	| fuzzy|     1|female|     4|
 	+------+------+------+------+
@@ -275,7 +275,7 @@ Note that the first record is the header (column names)
 
 	cat /tmp/cats.with.header.csv
 	name,count1,gender,count2
-	cuttie,2,female,6
+	cutie,2,female,6
 	mono,3,male,9
 	fuzzy,1,female,4
 	
@@ -287,7 +287,7 @@ Note that the first record is the header (column names)
 	+------+------+------+------+
 	|  name|count1|gender|count2|
 	+------+------+------+------+
-	|cuttie|     2|female|     6|
+	|cutie|     2|female|     6|
 	|  mono|     3|  male|     9|
 	| fuzzy|     1|female|     4|
 	+------+------+------+------+

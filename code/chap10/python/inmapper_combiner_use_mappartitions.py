@@ -39,7 +39,7 @@ def inmapper_combiner(partition_iterator):
     
     # Python 2.x
     # <8>
-    pairs = [(k, v) for k, v in hashmap.iteritems()] 
+    pairs = [(k, v) for k, v in hashmap.items()] 
 
     # Python 3.x
     # pairs = [(k, v) for k, v in hashmap.items()] 

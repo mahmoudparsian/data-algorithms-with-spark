@@ -3,9 +3,13 @@
 #-----------------------------------------------------
 # @author Mahmoud Parsian
 #-----------------------------------------------------
-export SPARK_HOME="/book/spark-3.2.0"
-export INPUT_FILE="/book/code/chap07/sample_no_header.csv"
-export SPARK_PROG="/book/code/chap07/datasource_csv_reader_no_header.py"
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
+export INPUT_FILE="$HERE/sample_no_header.csv"
+export SPARK_PROG="$HERE/datasource_csv_reader_no_header.py"
 #
 # run the PySpark program:
 $SPARK_HOME/bin/spark-submit $SPARK_PROG $INPUT_FILE

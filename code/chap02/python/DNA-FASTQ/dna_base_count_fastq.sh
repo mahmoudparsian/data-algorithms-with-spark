@@ -1,11 +1,15 @@
 # define Spark's installed directory
-export SPARK_HOME="/book/spark-3.0.0"
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
 #
 # define your input path
-INPUT_PATH="file:///book/code/chap02/data/sp1.fastq"
+INPUT_PATH="$HERE/../../../../data/chap02/sp1.fastq"
 #
 # define your PySpark program
-PROG="/book/code/chap02/DNA-FASTQ/dna_base_count_fastq.py"
+PROG="$HERE/dna_base_count_fastq.py"
 #
 # submit your spark application
 $SPARK_HOME/bin/spark-submit $PROG $INPUT_PATH

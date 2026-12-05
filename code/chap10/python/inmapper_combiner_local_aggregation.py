@@ -48,7 +48,7 @@ def inmapper_combiner(record):
         
     # Python 2.x
     # <7>
-    pairs = [(k, v) for k, v in hashmap.iteritems()] 
+    pairs = [(k, v) for k, v in hashmap.items()] 
     
     # Python 3.x
     # pairs = [(k, v) for k, v in hashmap.items()] 

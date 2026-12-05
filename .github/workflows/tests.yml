@@ -1,0 +1,64 @@
+# Run every program of the book on Spark 4.3.0:
+#   - all PySpark programs (tools/run_programs.py)
+#   - build all Scala projects and run all Scala programs (tools/run_scala.py)
+# Programs that need a server (MongoDB, Elasticsearch, MySQL, Redis) are skipped.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { java: "17", python: "3.11" }
+          - { java: "21", python: "3.13" }
+    name: PySpark / Java ${{ matrix.java }} / Python ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Chapter pages list every program
+        run: python tools/make_index.py --check
+      - name: Run all PySpark programs
+        run: |
+          export SPARK_HOME=$(python -c "import pyspark, os; print(os.path.dirname(pyspark.__file__))")
+          python tools/run_programs.py
+      - name: Logs of failed programs
+        if: failure()
+        run: tail -n 60 build/run_logs/*.log
+
+  scala:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["17", "21"]
+    name: Scala / Java ${{ matrix.java }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build all Scala projects and run all Scala programs
+        run: python tools/run_scala.py
+      - name: Logs of failed builds/programs
+        if: failure()
+        run: tail -n 60 build/run_logs/*.log

@@ -17,8 +17,8 @@ is implemented by many systems:
 * Apache Tez (open source)
 * Apache Spark (open source)
 	* Spark is a superset of MapReduce and does 
-	  every analytics much better than Hadoop.
-	  Spark supports superset of `map()` and 
+	  analytics much better than Hadoop.
+	  Spark supports a superset of the `map()` and 
 	  `reduce()` functions
 	* Spark utilizes RAM/memory but Hadoop is
 	  mostly disk based.
@@ -88,7 +88,7 @@ functionalities.  Further assume that each worker
 node can have 4 executors (therefore the total number
 of available executors will be 12 = 3 x 4). The number 
 of executors depends on the size and power of a worker 
-node: if you have realy a powerful (lots of RAM and 
+node: if you have a really powerful (lots of RAM and 
 CPU) worker node, then it even be able to handle 10 
 to 16 executors. Therefore, the number of executors 
 in our cluster is `12 (3 x 4)`. We denote our assumed 

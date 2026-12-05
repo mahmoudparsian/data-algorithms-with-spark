@@ -4,3 +4,24 @@ build
 .gradle
 .idea
 !gradle-wrapper.jar
+# web site build (tools/prepare_site.py, mkdocs build) and program outputs: see build/ above
+__pycache__/
+# outputs written by the Scala programs
+code/**/scala/data/tmp/
+
+# local files of the author (not part of the repository)
+README.md.orig
+sample.txt
+zgit_tips.txt
+foreword_table.md
+zmp/
+zmp-ILMN/
+data/emps.csv
+docs/what_is_an_inverted_index.pdf
+images/knowledge_is_power_Data_Algorithms_with_Spark.jpeg
+wiki-spark/README.md.master
+code/bonus_chapters/Top-N/performance.txt
+code/bonus_chapters/Top-N/rdd_top_10.py.txt
+code/chap09/README.md
+code/chap09/*.pptx
+code/chap09/module_5_*.txt

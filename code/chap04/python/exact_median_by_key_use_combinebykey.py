@@ -52,7 +52,7 @@ def main():
     # rdd: RDD[(String, Integer)]
     # combined_by_key: RDD[(String, [Integer])]
     combined_by_key = rdd.combineByKey(lambda v : [v], \
-                                       lambda L, v: L.append(v), \
+                                       lambda L, v: L + [v], \
                                        lambda C, D: C+D)
 
     # show combined_by_key

@@ -5,7 +5,7 @@ import org.apache.spark.sql.SparkSession
 import scala.collection.mutable
 import scala.sys.exit
 
-object DNSBaseCountVER2 {
+object DNABaseCountVER2 {
 
   def processFASTAAsHashMap(fastaRecord: String) : List[(String,Int)] = {
     if(fastaRecord.startsWith(">"))
@@ -22,13 +22,13 @@ object DNSBaseCountVER2 {
   }
 
   def main(args: Array[String]) = {
-    if (args.length != 2) {
-      println("Usage:" + DNSBaseCountVER2 + "  <input-path> ")
-      exit(-1)
+    if (args.length != 1) {
+      println("Usage:" + DNABaseCountVER2 + "  <input-path> ")
+      sys.exit(-1)
     }
     //create an instance of SparkSession object
     val spark = SparkSession.builder().master("local[*]").appName("DNABaseCountVER2").getOrCreate()
-    val inputPath = args(1)
+    val inputPath = args(0)
     println("inputPath :" + inputPath)
     val recordsRDD = spark.sparkContext.textFile(inputPath)
     val pairsRDD = recordsRDD.flatMap(processFASTAAsHashMap)

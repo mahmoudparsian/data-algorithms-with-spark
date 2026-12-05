@@ -1,0 +1,98 @@
+site_name: Data Algorithms with Spark
+site_description: Source code of the O'Reilly book "Data Algorithms with Spark" -- PySpark and Scala, tested on Spark 4.3.0
+site_author: Mahmoud Parsian
+site_url: https://mahmoudparsian.github.io/data-algorithms-with-spark/
+repo_url: https://github.com/mahmoudparsian/data-algorithms-with-spark
+repo_name: mahmoudparsian/data-algorithms-with-spark
+edit_uri: edit/master/
+copyright: Copyright &copy; Mahmoud Parsian
+
+# the pages live in the repository; tools/prepare_site.py copies them here
+docs_dir: build/docs
+site_dir: build/site
+
+theme:
+  name: material
+  icon:
+    logo: material/book-open-page-variant
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+validation:
+  omitted_files: ignore
+  absolute_links: ignore
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: README.md
+  - The Book:
+      - Goal of the Book: docs/goal_of_book.md
+      - Story of the Book: docs/story_of_book.md
+      - Foreword by Matei Zaharia: docs/FOREWORD_by_Dr_Matei_Zaharia.md
+      - Running the Programs: docs/running_the_programs.md
+      - Sample Data: data/README.md
+  - Chapters:
+      - 1. Introduction to Data Algorithms: code/chap01/README.md
+      - 2. Transformations in Action: code/chap02/README.md
+      - 3. Mapper Transformations: code/chap03/README.md
+      - 4. Reductions in Spark: code/chap04/README.md
+      - 5. Partitioning Data: code/chap05/README.md
+      - 6. Graph Algorithms: code/chap06/README.md
+      - 7. External Data Sources: code/chap07/README.md
+      - 8. Ranking Algorithms: code/chap08/README.md
+      - 9. Fundamental Data Design Patterns: code/chap09/python/README.md
+      - 10. Common Data Design Patterns: code/chap10/README.md
+      - 11. Join Design Patterns: code/chap11/README.md
+      - 12. Feature Engineering: code/chap12/python/README.md
+  - Bonus Chapters:
+      - Overview: code/bonus_chapters/README.md
+      - Word Count: code/bonus_chapters/wordcount/README.md
+      - Anagrams: code/bonus_chapters/anagrams/README.md
+      - Lambda Expressions: code/bonus_chapters/lambda_expressions/README.md
+      - TF-IDF: code/bonus_chapters/TF-IDF/README.md
+      - K-mers: code/bonus_chapters/k-mers/README.md
+      - Correlation: code/bonus_chapters/correlation/README.md
+      - mapPartitions(): code/bonus_chapters/mappartitions/README.md
+      - UDF: code/bonus_chapters/UDF/README.md
+      - DataFrames: code/bonus_chapters/dataframes/README.md
+      - Joins: code/bonus_chapters/join/README.md
+      - PySpark Tutorial 101: code/bonus_chapters/pyspark_tutorial/README.md
+      - Physical Partitioning: code/bonus_chapters/physical_partitioning/README.md
+      - Top-N: code/bonus_chapters/Top-N/README.md
+  - Spark Wiki: wiki-spark/README.md

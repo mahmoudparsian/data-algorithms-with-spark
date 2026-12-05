@@ -1,13 +1,17 @@
 #---------------------------------------------------------
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
 begin=`/bin/date`
 echo "begin=${begin}"
 START_TIME=$(date +%s)
 #command block that takes time to complete...
 #---------------------------------------------------------
 #
-export SPARK_HOME="/Users/mparsian/spark-3.3.0"
-export PROG="Top_N_movies_RDD_using_groupByKey.py"
-export INPUT_PATH="/Users/mparsian/Downloads/ml-25m"
+export PROG="$HERE/Top_N_movies_RDD_using_groupByKey.py"
+export INPUT_PATH="${INPUT_PATH:-$HOME/Downloads/ml-25m}"
 export ratings="${INPUT_PATH}/ratings.csv"
 export movies="${INPUT_PATH}/movies.csv"
 export rating_threshold="0"

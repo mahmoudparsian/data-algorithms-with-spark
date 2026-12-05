@@ -1,8 +1,12 @@
 # define PySpark program
-export PROG="/book/code/chap10/average_monoid_use_reducebykey.py"
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
+export PROG="$HERE/average_monoid_use_reducebykey.py"
 # define your input path
-export INPUT="/book/code/chap10/sample_input.txt"
+export INPUT="$HERE/sample_input.txt"
 # define your Spark home directory
-export SPARK_HOME="/book/spark-3.2.0"
 # run the program
 $SPARK_HOME/bin/spark-submit $PROG $INPUT

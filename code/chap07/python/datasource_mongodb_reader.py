@@ -26,15 +26,15 @@ def main():
     spark = SparkSession\
         .builder\
         .appName("datasource_mongodb_reader")\
-        .config("spark.mongodb.input.uri", mongodb_collection_uri)\
-        .config("spark.mongodb.output.uri", mongodb_collection_uri)\
+        .config("spark.mongodb.read.connection.uri", mongodb_collection_uri)\
+        .config("spark.mongodb.write.connection.uri", mongodb_collection_uri)\
         .getOrCreate()
     #
     print("spark=",  spark)
 
     # Assign the collection to a DataFrame with spark.read() 
     # from within the pyspark shell.
-    df = spark.read.format("com.mongodb.spark.sql.DefaultSource").load()
+    df = spark.read.format("mongodb").load()
     #
     print("df.count() = " , df.count())
     #

@@ -1,16 +1,20 @@
 #!/bin/bash
+# Spark 4.3.0: paths are relative to this script's folder;
+# set SPARK_HOME to your Spark installation (default: ~/spark-4.3.0)
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
 SECONDS=0
 /bin/date
 # do some work
 #
 # define Spark's installed directory
-export SPARK_HOME="/book/spark-3.0.0"
 #
 # define your input path
-INPUT_PATH="file:///book/code/chap02/data/*.fasta"
+INPUT_PATH="$HERE/../../../../data/chap02/*.fasta"
 #
 # define your PySpark program
-PROG="/book/code/chap02/DNA-FASTA-V1/dna_base_count_ver_1.py"
+PROG="$HERE/dna_base_count_ver_1.py"
 #
 # submit your spark application
 $SPARK_HOME/bin/spark-submit $PROG $INPUT_PATH
